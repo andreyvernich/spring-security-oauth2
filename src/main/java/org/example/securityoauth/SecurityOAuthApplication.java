@@ -9,5 +9,4 @@ public class SecurityOAuthApplication {
     public static void main(String[] args) {
         SpringApplication.run(SecurityOAuthApplication.class, args);
     }
-
 }
