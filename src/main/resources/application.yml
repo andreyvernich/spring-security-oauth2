@@ -1,1 +1,40 @@
-spring.application.name=SecurityOAuth
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shop_db
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: Ov23likrdIxpexliZHDV
+            client-secret: ef6389eb1e6bd07050e579f2feb6e2f8f6339c9f
+            scope: read:user,user:email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            client-name: GitHub
+        provider:
+          github:
+            authorization-uri: https://github.com/login/oauth/authorize
+            token-uri: https://github.com/login/oauth/access_token
+            user-info-uri: https://api.github.com/user
+            user-name-attribute: id
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.example.oauth2demo: DEBUG
+    org.springframework.security: INFO
